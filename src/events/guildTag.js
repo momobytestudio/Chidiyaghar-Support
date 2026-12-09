@@ -7,8 +7,8 @@ async function syncGuildTagRole(client, payload) {
 
   const guildId = payload.guild_id;
   const userId = payload.user?.id;
-  const primaryGuild = payload.user?.primary_guild;
-  if (!guildId || !userId || !primaryGuild) return;
+  if (!guildId || !userId || !payload.user || !Object.hasOwn(payload.user, "primary_guild")) return;
+  const primaryGuild = payload.user.primary_guild;
 
   try {
     const settings = await GuildSettings.findByPk(guildId);
@@ -30,8 +30,8 @@ async function syncGuildTagRole(client, payload) {
     if (!member || member.user.bot) return;
 
     const isUsingThisGuildTag =
-      primaryGuild.identity_guild_id === guildId &&
-      primaryGuild.identity_enabled === true;
+      primaryGuild?.identity_guild_id === guildId &&
+      primaryGuild?.identity_enabled === true;
 
     if (isUsingThisGuildTag && !member.roles.cache.has(role.id)) {
       await member.roles.add(role, "Member enabled this server's Guild Tag");
