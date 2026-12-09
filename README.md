@@ -13,8 +13,6 @@ A self-hosted Discord support and moderation bot built with Node.js and discord.
 - Guild Tag: inspect available server tag data and automatically assign/remove a role when members enable/disable this server's tag
 
 ### Planned modules
-- Guild Tag information and member-tag role automation (within Discord API limitations)
-- Autorole
 - Music
 - Embed builder
 - Additional moderation tools
