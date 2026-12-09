@@ -11,6 +11,7 @@ import { attachCommandHandlers } from "./handlers/commandHandler.js";
 import { connectDatabase } from "./database/index.js";
 import { attachAutorole } from "./events/autorole.js";
 import { attachGuildTag } from "./events/guildTag.js";
+import { attachMusic, initializeMusicOnReady } from "./events/music.js";
 
 const client = new Client({
   intents: [
@@ -33,9 +34,11 @@ await connectDatabase();
 attachCommandHandlers(client);
 attachAutorole(client);
 attachGuildTag(client);
+attachMusic(client);
 
 client.once("ready", async (readyClient) => {
   console.log(`Logged in as ${readyClient.user.tag}`);
+  await initializeMusicOnReady(client);
   try {
     await registerCommands(client);
   } catch (error) {
