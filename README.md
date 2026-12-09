@@ -58,7 +58,7 @@ All user-facing bot replies use a consistent Discord embed layout, including com
 | `,music queue` / `/music queue` | Show the current queue |
 | `,music volume 80` / `/music volume` | Set volume from 1 to 100 |
 
-Change the prefix with `BOT_PREFIX`. Prefix parsing requires the **Message Content Intent**. Warning commands require a working PostgreSQL connection configured with `DATABASE_URL`. Music requires a separate Lavalink v4 server; configure `LAVALINK_HOST`, `LAVALINK_PORT`, `LAVALINK_PASSWORD`, and `LAVALINK_SECURE` to enable it. The Lavalink server is not bundled with this repository and must be hosted separately. Source availability depends on the Lavalink server's enabled sources and plugins.
+Change the prefix with `BOT_PREFIX`. Prefix parsing requires the **Message Content Intent**. Warning commands require a working PostgreSQL connection configured with `DATABASE_URL`. Music requires a separate Lavalink v4 server; configure `LAVALINK_HOST`, `LAVALINK_PORT`, `LAVALINK_PASSWORD`, and `LAVALINK_SECURE` to enable it. The Lavalink server is not bundled with this repository and must be hosted separately. This bot searches with the YouTube source by default, so the Lavalink node must have a compatible YouTube source plugin configured; other sources depend on the node's installed plugins. See the [Lavalink setup guide](https://lavalink.dev/getting-started/) and [official plugin list](https://lavalink.dev/plugins).
 
 ## Configuration and security
 See `.env.example` for supported environment variables. Never commit your `.env` file or share your bot token. Use a separate Discord application and bot token for each independently hosted instance.
