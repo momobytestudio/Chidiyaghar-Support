@@ -1,4 +1,5 @@
 import { SlashCommandBuilder } from "discord.js";
+import { createEmbed, sendEmbed } from "../../utils/embeds.js";
 
 export default {
   data: new SlashCommandBuilder()
@@ -6,11 +7,17 @@ export default {
     .setDescription("Show the available bot commands."),
   aliases: ["commands"],
   async execute({ client, message, interaction, prefix }) {
-    const lines = [...client.commands.values()]
-      .map((command) => `**${command.data.name}** — ${command.data.description}`)
-      .sort((a, b) => a.localeCompare(b));
-    const content = `**Chidiyaghar Support — Commands**\n${lines.join("\n")}\n\nPrefix: \`${prefix ?? client.config.prefix}\` | Slash commands are also supported.`;
-    if (message) await message.reply(content);
-    else await interaction.reply({ content, ephemeral: true });
+    const commands = [...client.commands.values()]
+      .map((command) => ({ name: command.data.name, description: command.data.description }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const embed = createEmbed({
+      title: "Chidiyaghar Support — Help",
+      description: commands.map((command) => `**${command.name}**\n${command.description}`).join("\n\n") || "No commands are loaded yet.",
+      fields: [
+        { name: "Prefix", value: `\`${prefix ?? client.config.prefix}\``, inline: true },
+        { name: "Command types", value: "Prefix + Slash", inline: true }
+      ]
+    });
+    return sendEmbed({ message, interaction, embed });
   }
 };
