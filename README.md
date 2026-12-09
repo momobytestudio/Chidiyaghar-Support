@@ -9,6 +9,7 @@ A self-hosted Discord support and moderation bot built with Node.js and discord.
 - Help and latency commands
 - Ban command
 - Persistent warnings: issue, view, and clear
+- Autorole: configure, view, and disable automatic roles for new members
 
 ### Planned modules
 - Guild Tag information and member-tag role automation (within Discord API limitations)
