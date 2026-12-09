@@ -9,7 +9,7 @@ export function attachCommandHandlers(client) {
 
     const input = message.content.slice(prefix.length).trim();
     if (!input) return;
-    const [name, ...args] = input.match(/"[^"]+"|'[^']+'|\\S+/g) ?? [];
+    const [name, ...args] = input.match(/"[^"]+"|'[^']+'|\S+/g) ?? [];
     const commandName = name?.toLowerCase();
     const resolvedName = client.aliases.get(commandName) ?? commandName;
     const command = client.commands.get(resolvedName);
