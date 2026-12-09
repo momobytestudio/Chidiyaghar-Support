@@ -17,7 +17,7 @@ A self-hosted Discord support and moderation bot built with Node.js and discord.
 
 ### Planned modules
 - Additional moderation tools
-- Voice-channel drag tools
+- Voice-channel drag command
 
 Each server owner runs their own instance and supplies their own Discord application credentials, database, and hosting.
 
@@ -47,6 +47,7 @@ All user-facing bot replies use a consistent Discord embed layout, including com
 | `,kick @member reason` / `/kick` | Kick a member |
 | `,timeout @member 10m reason` / `/timeout` | Timeout a member (30s to 28d) |
 | `,untimeout @member reason` / `/untimeout` | Remove an active timeout |
+| `,vcdrag @member [#voice-channel]` / `/vcdrag` | Move a member to your current or a specified voice channel |
 | `,warn @member reason` / `/warn` | Issue a warning |
 | `,warnings @member` / `/warnings` | View a member's latest warnings |
 | `,clearwarnings @member` / `/clearwarnings` | Clear a member's warnings |
