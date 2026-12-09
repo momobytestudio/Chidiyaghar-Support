@@ -10,6 +10,7 @@ A self-hosted Discord support and moderation bot built with Node.js and discord.
 - Ban command
 - Persistent warnings: issue, view, and clear
 - Autorole: configure, view, and disable automatic roles for new members
+- Guild Tag: inspect available server tag data and automatically assign/remove a role when members enable/disable this server's tag
 
 ### Planned modules
 - Guild Tag information and member-tag role automation (within Discord API limitations)
@@ -47,6 +48,10 @@ All user-facing bot replies use a consistent Discord embed layout, including com
 | `,warn @member reason` / `/warn` | Issue a warning |
 | `,warnings @member` / `/warnings` | View a member's latest warnings |
 | `,clearwarnings @member` / `/clearwarnings` | Clear a member's warnings |
+| `,guildtag info` / `/guildtag info` | Show available Guild Tag information |
+| `,guildtag role set @role` / `/guildtag role set` | Assign a role to members using this server's Guild Tag |
+| `,guildtag role show` / `/guildtag role show` | Show the configured Guild Tag role |
+| `,guildtag role clear` / `/guildtag role clear` | Disable Guild Tag role automation |
 
 Change the prefix with `BOT_PREFIX`. Prefix parsing requires the **Message Content Intent**. Warning commands require a working PostgreSQL connection configured with `DATABASE_URL`.
 
@@ -56,7 +61,7 @@ See `.env.example` for supported environment variables. Never commit your `.env`
 Enable the **Server Members Intent** and **Message Content Intent** only when using features that need them. Invite the bot with the permissions required by the modules you enable. Avoid granting Administrator unless you understand and intentionally accept that risk.
 
 ## Guild Tags: important limitation
-Discord controls official Server Tags and their availability. A normal bot cannot freely create or edit a server's official tag. This project will provide supported tag-related information and member-tag detection/automation only where Discord exposes the necessary data and permissions. It will not promise unsupported API functionality.
+Discord controls official Server Tags and their availability. A normal bot cannot freely create or edit a server's official tag. This project reads available server profile tag data from the Gateway and detects members using the server's tag through raw member update payloads. Tag role automation requires the Server Members Intent and Manage Roles permission. It will not promise unsupported API functionality.
 
 ## Hosting
 You choose and manage your own host and database. This project does not depend on the maintainer's Railway account or database.
