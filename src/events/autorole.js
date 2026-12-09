@@ -10,7 +10,7 @@ export function attachAutorole(client) {
       if (!settings?.autoroleRoleId) return;
       const role = await member.guild.roles.fetch(settings.autoroleRoleId).catch(() => null);
       const botMember = member.guild.members.me;
-      if (!role || !botMember?.permissions.has(PermissionFlagsBits.ManageRoles) || role.position >= botMember.roles.highest.position) {
+      if (!role || !botMember || !botMember.permissions.has(PermissionFlagsBits.ManageRoles) || role.position >= botMember.roles.highest.position) {
         console.warn("[Autorole] Configured role is missing or above the bot's role.");
         return;
       }
