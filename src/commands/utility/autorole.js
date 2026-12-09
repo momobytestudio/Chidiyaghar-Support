@@ -27,7 +27,11 @@ export default {
         ? await guild.roles.fetch(args[1]?.replace(/[<@&>]/g, "")).catch(() => null)
         : interaction.options.getRole("role");
       if (!role) return reply(createEmbed({ title: "Role not found", description: "Mention a valid role or provide its role ID.", color: EmbedColors.warning }));
-      if (role.id === guild.id || role.managed || role.position >= guild.members.me.roles.highest.position) {
+      const botMember = guild.members.me;
+      if (!botMember?.permissions.has(PermissionFlagsBits.ManageRoles)) {
+        return reply(createEmbed({ title: "Missing bot permission", description: "I need the **Manage Roles** permission to assign an autorole.", color: EmbedColors.danger }));
+      }
+      if (role.id === guild.id || role.managed || role.position >= botMember.roles.highest.position) {
         return reply(createEmbed({ title: "Role cannot be assigned", description: "Choose a normal role below the bot's highest role.", color: EmbedColors.danger }));
       }
       await GuildSettings.upsert({ guildId: guild.id, autoroleRoleId: role.id });
