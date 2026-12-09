@@ -48,6 +48,9 @@ All user-facing bot replies use a consistent Discord embed layout, including com
 | `,timeout @member 10m reason` / `/timeout` | Timeout a member (30s to 28d) |
 | `,untimeout @member reason` / `/untimeout` | Remove an active timeout |
 | `,vcdrag @member [#voice-channel]` / `/vcdrag` | Move a member to your current or a specified voice channel |
+| `,autorole set @role` / `/autorole set` | Set the role for new members |
+| `,autorole show` / `/autorole show` | Show the configured autorole |
+| `,autorole clear` / `/autorole clear` | Disable autorole |
 | `,warn @member reason` / `/warn` | Issue a warning |
 | `,warnings @member` / `/warnings` | View a member's latest warnings |
 | `,clearwarnings @member` / `/clearwarnings` | Clear a member's warnings |
@@ -74,8 +77,11 @@ Enable the **Server Members Intent** and **Message Content Intent** only when us
 ## Guild Tags: important limitation
 Discord controls official Server Tags and their availability. A normal bot cannot freely create or edit a server's official tag. This project reads available server profile tag data from the Gateway and detects members using the server's tag through raw member update payloads. Tag role automation requires the Server Members Intent and Manage Roles permission. It will not promise unsupported API functionality.
 
+## Discord bot invite permissions
+In the Developer Portal, enable the `bot` and `applications.commands` OAuth2 scopes. Grant only the permissions needed for the modules you intend to use: View Channels, Send Messages, Embed Links, Read Message History, Manage Roles (autorole and Guild Tag roles), Ban Members, Kick Members, Moderate Members, Move Members, Connect, Speak, and Manage Messages (embed builder). The bot's highest role must be above any role it assigns, and its role hierarchy must permit moderation actions. Enable the Server Members and Message Content privileged intents; Message Content is needed for prefix commands, while Server Members is needed for member-based automation.
+
 ## Hosting
-You choose and manage your own host and database. This project does not depend on the maintainer's Railway account or database.
+You choose and manage your own host and database. PostgreSQL is optional for startup, but warning persistence, autorole, and Guild Tag role settings require `DATABASE_URL`. Music is optional and requires a separately hosted Lavalink v4 node. This project does not depend on the maintainer's Railway account or database.
 
 ## License
 MIT
