@@ -17,7 +17,7 @@ export const config = Object.freeze({
   dbSsl: process.env.DB_SSL === "true",
   logLevel: process.env.LOG_LEVEL || "info",
   lavalinkHost: process.env.LAVALINK_HOST || null,
-  lavalinkPort: Number.parseInt(process.env.LAVALINK_PORT || "2333", 10),
+  lavalinkPort: (Number.parseInt(process.env.LAVALINK_PORT || "2333", 10) || 2333),
   lavalinkPassword: process.env.LAVALINK_PASSWORD || null,
   lavalinkSecure: process.env.LAVALINK_SECURE === "true"
 });
