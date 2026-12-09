@@ -10,6 +10,7 @@ import { registerCommands } from "./handlers/registerCommands.js";
 import { attachCommandHandlers } from "./handlers/commandHandler.js";
 import { connectDatabase } from "./database/index.js";
 import { attachAutorole } from "./events/autorole.js";
+import { attachGuildTag } from "./events/guildTag.js";
 
 const client = new Client({
   intents: [
@@ -31,6 +32,7 @@ await loadCommands(client);
 await connectDatabase();
 attachCommandHandlers(client);
 attachAutorole(client);
+attachGuildTag(client);
 
 client.once("ready", async (readyClient) => {
   console.log(`Logged in as ${readyClient.user.tag}`);
