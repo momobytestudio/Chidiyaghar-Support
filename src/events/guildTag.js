@@ -44,17 +44,15 @@ async function syncGuildTagRole(client, payload) {
 }
 
 export function attachGuildTag(client) {
-  client.guildTagProfiles = new Map();
-
-  client.ws.on(GatewayDispatchEvents.GuildCreate, (data) => {
-    if (data?.id) client.guildTagProfiles.set(data.id, data.profile ?? null);
-  });
-
-  client.ws.on(GatewayDispatchEvents.GuildMemberUpdate, (data) => {
-    void syncGuildTagRole(client, data);
-  });
-
-  client.ws.on(GatewayDispatchEvents.GuildMemberAdd, (data) => {
-    void syncGuildTagRole(client, data);
+  // discord.js exposes unprocessed Gateway dispatches through Client#raw.
+  // The raw payload is needed because the high-level GuildMember object may
+  // not preserve every user field used by Guild Tag detection.
+  client.on("raw", (packet) => {
+    if (
+      packet?.t === GatewayDispatchEvents.GuildMemberUpdate ||
+      packet?.t === GatewayDispatchEvents.GuildMemberAdd
+    ) {
+      void syncGuildTagRole(client, packet.d ?? {});
+    }
   });
 }
