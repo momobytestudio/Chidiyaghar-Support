@@ -15,11 +15,11 @@ export default {
       .addChannelTypes(ChannelType.GuildVoice, ChannelType.GuildStageVoice)),
   async execute({ message, interaction, args }) {
     const guild = message?.guild ?? interaction.guild;
-    const actor = message?.member ?? interaction.member;
     const actorUser = message?.author ?? interaction.user;
-    const hasPermission = message
+    const actor = message?.member ?? await guild.members.fetch(actorUser.id).catch(() => null);
+    const hasPermission = actor && (message
       ? actor.permissions.has(PermissionFlagsBits.MoveMembers)
-      : interaction.memberPermissions?.has(PermissionFlagsBits.MoveMembers);
+      : interaction.memberPermissions?.has(PermissionFlagsBits.MoveMembers));
 
     if (!hasPermission) {
       return sendEmbed({ message, interaction, embed: createEmbed({
