@@ -19,6 +19,17 @@ export async function connectDatabase() {
   try {
     await sequelize.authenticate();
     await sequelize.sync();
+    const tables = await sequelize.getQueryInterface().showAllTables();
+    if (tables.includes("guild_settings")) {
+      const columns = await sequelize.getQueryInterface().describeTable("guild_settings");
+      if (!columns.guildTagRoleId) {
+        const { DataTypes } = await import("sequelize");
+        await sequelize.getQueryInterface().addColumn("guild_settings", "guildTagRoleId", {
+          type: DataTypes.STRING(20),
+          allowNull: true
+        });
+      }
+    }
     databaseReady = true;
     console.log("[Database] PostgreSQL connected.");
     return true;
