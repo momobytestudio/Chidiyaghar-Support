@@ -42,7 +42,11 @@ export default {
       .addIntegerOption((option) => option.setName("amount").setDescription("Volume from 1 to 100").setRequired(true).setMinValue(1).setMaxValue(100))),
   async execute({ client, message, interaction, args }) {
     const guild = message?.guild ?? interaction.guild;
-    const reply = (embed) => sendEmbed({ message, interaction, embed });
+    const reply = (embed) => message
+      ? sendEmbed({ message, embed })
+      : interaction.deferred
+        ? interaction.editReply({ embeds: [embed] })
+        : sendEmbed({ interaction, embed });
     const { action, query, volume } = getInput({ message, interaction, args });
     const prefix = client.config.prefix;
 
@@ -60,7 +64,8 @@ export default {
       return reply(createEmbed({ title: "Audio server unavailable", description: "The Lavalink node is not connected yet. Please try again in a moment.", color: EmbedColors.warning }));
     }
 
-    const memberChannel = userVoiceChannel({ message, interaction });
+    const invokingMember = message?.member ?? await guild.members.fetch(interaction.user.id).catch(() => null);
+    const memberChannel = invokingMember?.voice?.channel ?? userVoiceChannel({ message, interaction });
     if (["play", "pause", "resume", "skip", "stop", "volume"].includes(action) && !memberChannel) {
       return reply(createEmbed({ title: "Join a voice channel", description: "Join a voice channel before using this music command.", color: EmbedColors.warning }));
     }
@@ -79,6 +84,7 @@ export default {
       if (!permissions?.has([PermissionFlagsBits.Connect, PermissionFlagsBits.Speak])) {
         return reply(createEmbed({ title: "Missing voice permissions", description: "I need Connect and Speak permissions in your voice channel.", color: EmbedColors.danger }));
       }
+      if (interaction && !interaction.deferred && !interaction.replied) await interaction.deferReply({ ephemeral: true });
       if (!player) {
         player = client.lavalink.createPlayer({
           guildId: guild.id,
