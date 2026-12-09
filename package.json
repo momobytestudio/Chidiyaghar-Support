@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/client.js",
     "dev": "node --watch src/client.js",
-    "check": "node --check src/client.js && node --check src/events/guildTag.js && node --check src/commands/utility/guildtag.js && node --check src/music/manager.js && node --check src/events/music.js && node --check src/commands/music/music.js && node --check src/database/index.js && node --check src/database/models/GuildSettings.js"
+    "check": "node --check src/client.js && node --check src/events/guildTag.js && node --check src/commands/utility/guildtag.js && node --check src/music/manager.js && node --check src/events/music.js && node --check src/commands/music/music.js && node --check src/database/index.js && node --check src/database/models/GuildSettings.js && node --check src/commands/utility/embed.js"
   },
   "dependencies": {
     "discord.js": "^14.26.0",
