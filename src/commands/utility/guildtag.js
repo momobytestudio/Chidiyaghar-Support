@@ -74,7 +74,7 @@ export default {
         "**Tag:** " + tagText,
         "**Automation role:** " + (role ? "<@&" + role.id + ">" : "Not configured"),
         "",
-        "Discord controls official tag availability and editing. This bot can detect members using the tag when Discord includes that information in Gateway updates."
+        "Discord controls official tag availability and editing. This bot can detect members using the tag when discord includes that information in gateway updates."
       ].join("\n"),
       color: EmbedColors.primary
     }));
