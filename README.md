@@ -14,10 +14,10 @@ A self-hosted Discord support and moderation bot built with Node.js and discord.
 - Guild Tag: inspect available server tag data and automatically assign/remove a role when members enable/disable this server's tag
 - Music: queue-based playback with play/search, pause, resume, skip, stop, queue, and volume controls (requires a separate Lavalink v4 server)
 - Embed builder: create custom embeds with titles, descriptions, colors, fields, images, and thumbnails
+- Voice-channel drag: move members into your current or a selected voice channel
 
-### Planned modules
-- Additional moderation tools
-- Voice-channel drag command
+### Remaining planned work
+- Additional moderation utilities and quality-of-life features
 
 Each server owner runs their own instance and supplies their own Discord application credentials, database, and hosting.
 
