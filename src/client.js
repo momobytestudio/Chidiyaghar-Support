@@ -5,6 +5,10 @@ import {
   Partials
 } from "discord.js";
 import { config } from "./config.js";
+import { loadCommands } from "./handlers/loadCommands.js";
+import { registerCommands } from "./handlers/registerCommands.js";
+import { attachCommandHandlers } from "./handlers/commandHandler.js";
+import { connectDatabase } from "./database/index.js";
 
 const client = new Client({
   intents: [
@@ -19,9 +23,20 @@ const client = new Client({
 
 client.config = config;
 client.commands = new Collection();
+client.aliases = new Collection();
 
-client.once("ready", (readyClient) => {
+// Load model modules before Sequelize sync so every model gets its table.
+await loadCommands(client);
+await connectDatabase();
+attachCommandHandlers(client);
+
+client.once("ready", async (readyClient) => {
   console.log(`Logged in as ${readyClient.user.tag}`);
+  try {
+    await registerCommands(client);
+  } catch (error) {
+    console.error("[Slash command registration failed]", error);
+  }
 });
 
 client.on("error", (error) => {
