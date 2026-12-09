@@ -34,6 +34,9 @@ Each server owner runs their own instance and supplies their own Discord applica
 
 Slash commands are registered automatically at startup. Set `GUILD_ID` to register commands to one test server while developing; leave it empty to register globally.
 
+## Embed style
+All user-facing bot replies use a consistent Discord embed layout, including command results, help pages, permission errors, and unexpected command errors. Shared embed helpers keep colors, timestamps, and the bot footer consistent across modules.
+
 ## Commands
 | Command | Description |
 | --- | --- |
