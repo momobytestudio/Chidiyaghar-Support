@@ -11,7 +11,7 @@ export default {
     const guild = message?.guild ?? interaction.guild;
     const actor = message?.member ?? interaction.member;
     const target = message
-      ? await guild.members.fetch(args[0]).catch(() => null)
+      ? await guild.members.fetch(args[0]?.replace(/[<@!>]/g, "")).catch(() => null)
       : await guild.members.fetch(interaction.options.getUser("user").id).catch(() => null);
     const reason = message ? args.slice(1).join(" ").trim() : interaction.options.getString("reason") ?? "No reason provided";
     const reply = async (content) => message ? message.reply(content) : interaction.reply({ content, ephemeral: true });
