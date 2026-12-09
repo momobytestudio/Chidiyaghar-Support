@@ -7,7 +7,8 @@ A self-hosted Discord support and moderation bot built with Node.js and discord.
 ### Available now
 - Hybrid prefix and slash command handler
 - Help and latency commands
-- Ban command
+- Ban and kick commands
+- Timeout and untimeout commands (up to 28 days)
 - Persistent warnings: issue, view, and clear
 - Autorole: configure, view, and disable automatic roles for new members
 - Guild Tag: inspect available server tag data and automatically assign/remove a role when members enable/disable this server's tag
@@ -43,6 +44,9 @@ All user-facing bot replies use a consistent Discord embed layout, including com
 | `,help` / `/help` | List commands |
 | `,ping` / `/ping` | Check bot and message latency |
 | `,ban @member reason` / `/ban` | Ban a member |
+| `,kick @member reason` / `/kick` | Kick a member |
+| `,timeout @member 10m reason` / `/timeout` | Timeout a member (30s to 28d) |
+| `,untimeout @member reason` / `/untimeout` | Remove an active timeout |
 | `,warn @member reason` / `/warn` | Issue a warning |
 | `,warnings @member` / `/warnings` | View a member's latest warnings |
 | `,clearwarnings @member` / `/clearwarnings` | Clear a member's warnings |
