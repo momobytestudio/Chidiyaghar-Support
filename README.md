@@ -2,47 +2,60 @@
 
 A self-hosted Discord support and moderation bot built with Node.js and discord.js v14.
 
-## Planned modules
+## Features
 
+### Available now
+- Hybrid prefix and slash command handler
+- Help and latency commands
+- Ban command
+- Persistent warnings: issue, view, and clear
+
+### Planned modules
 - Guild Tag information and member-tag role automation (within Discord API limitations)
 - Autorole
 - Music
 - Embed builder
-- Ban management
-- Warnings
+- Additional moderation tools
 - Voice-channel drag tools
 
-The bot supports both prefix and slash commands. Each server owner runs their own instance and supplies their own Discord application credentials and hosting.
+Each server owner runs their own instance and supplies their own Discord application credentials, database, and hosting.
 
 ## Requirements
-
 - Node.js 20.18 or newer
 - A Discord application and bot token
-- PostgreSQL (optional for the initial core; required for persistent module data)
+- PostgreSQL for persistent warnings and other database-backed features
 
 ## Setup
-
 1. Fork this repository.
-2. Install dependencies: `npm install`
+2. Install dependencies with `npm install`.
 3. Copy `.env.example` to `.env` and fill in your bot credentials.
-4. Start the bot: `npm start`
+4. Enable the required privileged intents in the Discord Developer Portal.
+5. Start the bot with `npm start`.
 
-## Configuration
+Slash commands are registered automatically at startup. Set `GUILD_ID` to register commands to one test server while developing; leave it empty to register globally.
 
-See `.env.example` for supported environment variables. Never commit your `.env` file or share your bot token.
+## Commands
+| Command | Description |
+| --- | --- |
+| `,help` / `/help` | List commands |
+| `,ping` / `/ping` | Check bot and message latency |
+| `,ban @member reason` / `/ban` | Ban a member |
+| `,warn @member reason` / `/warn` | Issue a warning |
+| `,warnings @member` / `/warnings` | View a member's latest warnings |
+| `,clearwarnings @member` / `/clearwarnings` | Clear a member's warnings |
 
-## Discord Developer Portal
+Change the prefix with `BOT_PREFIX`. Prefix parsing requires the **Message Content Intent**. Warning commands require a working PostgreSQL connection configured with `DATABASE_URL`.
 
-Enable the **Server Members Intent** and **Message Content Intent** if you use the related features. Invite the bot with the permissions required by the modules you enable. Avoid granting Administrator unless you understand and intentionally accept that risk.
+## Configuration and security
+See `.env.example` for supported environment variables. Never commit your `.env` file or share your bot token. Use a separate Discord application and bot token for each independently hosted instance.
+
+Enable the **Server Members Intent** and **Message Content Intent** only when using features that need them. Invite the bot with the permissions required by the modules you enable. Avoid granting Administrator unless you understand and intentionally accept that risk.
 
 ## Guild Tags: important limitation
-
 Discord controls official Server Tags and their availability. A normal bot cannot freely create or edit a server's official tag. This project will provide supported tag-related information and member-tag detection/automation only where Discord exposes the necessary data and permissions. It will not promise unsupported API functionality.
 
 ## Hosting
-
-You choose and manage your own host. This project does not depend on the maintainer's Railway account or database.
+You choose and manage your own host and database. This project does not depend on the maintainer's Railway account or database.
 
 ## License
-
 MIT
