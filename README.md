@@ -11,9 +11,9 @@ A self-hosted Discord support and moderation bot built with Node.js and discord.
 - Persistent warnings: issue, view, and clear
 - Autorole: configure, view, and disable automatic roles for new members
 - Guild Tag: inspect available server tag data and automatically assign/remove a role when members enable/disable this server's tag
+- Music: queue-based playback with play/search, pause, resume, skip, stop, queue, and volume controls (requires a separate Lavalink v4 server)
 
 ### Planned modules
-- Music
 - Embed builder
 - Additional moderation tools
 - Voice-channel drag tools
@@ -50,8 +50,15 @@ All user-facing bot replies use a consistent Discord embed layout, including com
 | `,guildtag role set @role` / `/guildtag role set` | Assign a role to members using this server's Guild Tag |
 | `,guildtag role show` / `/guildtag role show` | Show the configured Guild Tag role |
 | `,guildtag role clear` / `/guildtag role clear` | Disable Guild Tag role automation |
+| `,music play <song>` / `/music play` | Play a song or add it to the queue |
+| `,music pause` / `/music pause` | Pause playback |
+| `,music resume` / `/music resume` | Resume playback |
+| `,music skip` / `/music skip` | Skip the current track |
+| `,music stop` / `/music stop` | Stop playback, clear the queue, and leave |
+| `,music queue` / `/music queue` | Show the current queue |
+| `,music volume 80` / `/music volume` | Set volume from 1 to 100 |
 
-Change the prefix with `BOT_PREFIX`. Prefix parsing requires the **Message Content Intent**. Warning commands require a working PostgreSQL connection configured with `DATABASE_URL`.
+Change the prefix with `BOT_PREFIX`. Prefix parsing requires the **Message Content Intent**. Warning commands require a working PostgreSQL connection configured with `DATABASE_URL`. Music requires a separate Lavalink v4 server; configure `LAVALINK_HOST`, `LAVALINK_PORT`, `LAVALINK_PASSWORD`, and `LAVALINK_SECURE` to enable it. The Lavalink server is not bundled with this repository and must be hosted separately. Source availability depends on the Lavalink server's enabled sources and plugins.
 
 ## Configuration and security
 See `.env.example` for supported environment variables. Never commit your `.env` file or share your bot token. Use a separate Discord application and bot token for each independently hosted instance.
