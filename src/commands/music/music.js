@@ -97,17 +97,27 @@ export default {
         player.voiceChannelId = memberChannel.id;
         player.textChannelId = message?.channelId ?? interaction.channelId;
       }
-      if (!player.connected) await player.connect();
-
-      const result = await player.search({ query }, message?.author ?? interaction.user);
-      if (!result?.tracks?.length) {
-        return reply(createEmbed({ title: "No results", description: "I couldn't find a playable result for that search.", color: EmbedColors.warning }));
+      let result;
+      let tracks;
+      let isPlaylist;
+      try {
+        if (!player.connected) await player.connect();
+        result = await player.search({ query }, message?.author ?? interaction.user);
+        if (!result?.tracks?.length) {
+          return reply(createEmbed({ title: "No results", description: "I couldn't find a playable result for that search.", color: EmbedColors.warning }));
+        }
+        isPlaylist = result.loadType === "playlist" || Boolean(result.playlistInfo?.name);
+        tracks = isPlaylist ? result.tracks.slice(0, 100) : [result.tracks[0]];
+        await player.queue.add(tracks);
+        if (!player.playing) await player.play();
+      } catch (error) {
+        console.error("[Music] Play request failed:", error);
+        return reply(createEmbed({
+          title: "Could not start playback",
+          description: "The audio server could not process this request. Check that your Lavalink node is online and has a compatible source plugin configured.",
+          color: EmbedColors.danger
+        }));
       }
-
-      const isPlaylist = result.loadType === "playlist" || Boolean(result.playlistInfo?.name);
-      const tracks = isPlaylist ? result.tracks.slice(0, 100) : [result.tracks[0]];
-      await player.queue.add(tracks);
-      if (!player.playing) await player.play();
 
       const first = tracks[0];
       return reply(createEmbed({
