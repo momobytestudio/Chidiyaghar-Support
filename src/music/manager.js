@@ -16,7 +16,16 @@ export function configureMusic(client) {
       authorization: lavalinkPassword,
       secure: lavalinkSecure
     }],
-    sendToShard: (guildId, payload) => client.guilds.cache.get(guildId)?.shard?.send(payload),
+    sendToShard: async (guildId, payload) => {
+      const guild = client.guilds.cache.get(guildId);
+      if (!guild) return;
+      const shard = client.ws.shards.get(guild.shardId);
+      if (!shard) {
+        console.warn("[Music] Could not find the Discord shard for guild:", guildId);
+        return;
+      }
+      await shard.send(payload);
+    },
     client: {
       id: client.config.clientId,
       username: client.user?.username ?? "Chidiyaghar Support"
